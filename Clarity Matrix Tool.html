@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Clarity Matrix | Systemise to Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232529;
+    --yellow:#FFD124;
+    --line:#232529;
+    --muted:#6b6f76;
+    --usp-bg:#e8efe9;
+    --values-bg:#fbeadb;
+    --quad-1:#e9f3f4;
+    --quad-2:#e6edf6;
+    --quad-3:#f7ecea;
+    --quad-4:#fdf5e4;
+    --page:#ffffff;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
+    color:var(--ink);
+    background:#f4f5f6;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- Header ---------- */
+  .header{
+    background:var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:stretch;
+  }
+  .header-text{padding:18px 24px;}
+  .header-text h1{
+    margin:0;
+    color:#fff;
+    font-size:18px;
+    font-weight:900;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    line-height:1.2;
+  }
+  .header-text .subtitle{
+    margin:4px 0 0;
+    font-size:11px;
+    font-weight:400;
+    font-style:italic;
+    color:#888;
+  }
+  .logo-block{
+    background:var(--yellow);
+    color:var(--ink);
+    padding:0 24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+  }
+  .logo-block .sts{
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:2px;
+  }
+  .logo-block .tagline{
+    font-size:7px;
+    font-weight:700;
+    letter-spacing:.35px;
+    line-height:9.1px;
+    text-align:center;
+    margin-top:2px;
+  }
+
+  /* ---------- Action bar ---------- */
+  .actionbar{
+    background:#fff;
+    padding:8px 24px;
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn-pdf{
+    font-family:inherit;
+    background:var(--ink);
+    color:var(--yellow);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.44px;
+    text-transform:uppercase;
+    padding:7px 18px;
+    border:0;
+    border-radius:4px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+  }
+  .btn-pdf:hover{background:#34373d;}
+  .btn-pdf svg{display:block;}
+  .btn-ghost{
+    font-family:inherit;
+    background:transparent;
+    color:#6b6f76;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.44px;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border:1px solid #d4d7db;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .btn-ghost:hover{background:#f1f2f3;color:var(--ink);}
+  .chrome-note{
+    font-size:10px;
+    font-style:italic;
+    color:#aaa;
+  }
+
+  /* ---------- How to use ---------- */
+  .howto{
+    max-width:1180px;
+    margin:20px auto 0;
+    padding:0 22px;
+  }
+  .howto-inner{
+    background:#fff;
+    border-left:4px solid var(--yellow);
+    border-radius:4px;
+    overflow:hidden;
+    box-shadow:0 1px 3px rgba(0,0,0,.09);
+  }
+  .howto-head{
+    background:var(--ink);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:9px 16px;
+  }
+  .howto-body{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .step{
+    display:flex;
+    gap:11px;
+    padding:15px 17px;
+    border-right:1px solid #eceef0;
+  }
+  .step:last-child{border-right:0;}
+  .step-num{
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:var(--yellow);
+    color:var(--ink);
+    font-size:11px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:none;
+    margin-top:1px;
+  }
+  .step h3{
+    margin:0 0 3px;
+    font-size:13.5px;
+    font-weight:700;
+  }
+  .step p{
+    margin:0;
+    font-size:12.5px;
+    line-height:1.5;
+    color:#5c6066;
+  }
+  .status{
+    max-width:1180px;
+    margin:10px auto 0;
+    padding:0 22px;
+    font-size:13px;
+    color:var(--muted);
+    min-height:18px;
+  }
+
+  /* ---------- Confirm dialog ---------- */
+  .modal-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(20,21,24,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+  }
+  .modal-backdrop[hidden]{display:none;}
+  .modal{
+    background:#fff;
+    border-left:4px solid var(--yellow);
+    border-radius:5px;
+    max-width:430px;
+    width:100%;
+    overflow:hidden;
+    box-shadow:0 10px 32px rgba(0,0,0,.26);
+  }
+  .modal-head{
+    background:var(--ink);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:9px 18px;
+  }
+  .modal-body{padding:18px;}
+  .modal-body h2{
+    margin:0 0 8px;
+    font-size:17px;
+    font-weight:700;
+  }
+  .modal-body p{
+    margin:0;
+    font-size:14px;
+    line-height:1.55;
+    color:#4a4e55;
+  }
+  .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    padding:0 18px 18px;
+  }
+  .btn-danger{
+    font-family:inherit;
+    background:#c02b2b;
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.44px;
+    text-transform:uppercase;
+    padding:9px 16px;
+    border:0;
+    border-radius:4px;
+    cursor:pointer;
+  }
+  .btn-danger:hover{background:#a92424;}
+
+  /* ---------- Sheet ---------- */
+  .sheet{
+    max-width:1180px;
+    margin:18px auto 60px;
+    background:var(--page);
+    padding:26px 30px 30px;
+    border-radius:6px;
+    box-shadow:0 1px 3px rgba(0,0,0,.12);
+  }
+
+  .banner{
+    display:flex;
+    justify-content:center;
+    margin:4px 0 14px;
+  }
+  .banner span{
+    background:var(--yellow);
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.02em;
+    padding:7px 18px;
+    border-radius:5px;
+    text-transform:uppercase;
+  }
+
+  .sentence{
+    font-size:19px;
+    line-height:2.5;
+    text-align:center;
+    margin:0 0 20px;
+  }
+
+  /* ---------- Editable fields ---------- */
+  .fill{
+    display:inline-block;
+    min-width:150px;
+    border-bottom:1.5px solid var(--line);
+    padding:0 6px 1px;
+    outline:none;
+    font-weight:600;
+    vertical-align:baseline;
+    min-height:1.4em;
+  }
+  .fill.wide{min-width:280px;}
+  .fill.narrow{min-width:90px;}
+  .fill:focus{
+    background:#fff9e0;
+    border-bottom-color:var(--yellow);
+  }
+  .fill:empty:before,
+  .line-field:empty:before{
+    content:attr(data-placeholder);
+    color:#b4b8bd;
+    font-weight:400;
+  }
+
+  /* ---------- Three column body ---------- */
+  .body-grid{
+    display:grid;
+    grid-template-columns:1fr 1.05fr 1fr;
+    gap:18px;
+    align-items:start;
+    margin-bottom:22px;
+  }
+
+  .panel{border-radius:4px;overflow:hidden;}
+  .panel-head{
+    padding:11px 14px 9px;
+    text-align:center;
+  }
+  .panel-head h2{
+    margin:0;
+    font-size:17px;
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  .panel-head h3{
+    margin:2px 0 0;
+    font-size:13px;
+    font-weight:500;
+    text-decoration:underline;
+  }
+  .panel-body{padding:14px;}
+  .panel.usps{background:var(--usp-bg);}
+  .panel.usps .panel-head{background:#dbe7dd;}
+  .panel.values{background:var(--values-bg);}
+  .panel.values .panel-head{background:#f6dcc6;}
+
+  .prompt{
+    font-size:13.5px;
+    color:#3c4047;
+    margin:0 0 12px;
+  }
+
+  .line-field{
+    display:block;
+    border-bottom:1.5px solid var(--line);
+    min-height:1.7em;
+    padding:3px 4px 2px;
+    margin-bottom:13px;
+    outline:none;
+    font-size:15px;
+    font-weight:500;
+  }
+  .line-field:focus{background:#fff9e0;border-bottom-color:#a97f00;}
+
+  /* ---------- Clarity matrix ---------- */
+  .matrix{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+    padding:6px;
+  }
+  .quad{
+    border:1.5px dashed #c5c9ce;
+    border-radius:3px;
+    padding:12px 11px;
+    min-height:152px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .quad.q1{background:var(--quad-1);}
+  .quad.q2{background:var(--quad-2);}
+  .quad.q3{background:var(--quad-3);}
+  .quad.q4{background:var(--quad-4);}
+  .quad h4{
+    font-family:'Lora',Georgia,serif;
+    font-size:22px;
+    font-weight:600;
+    margin:0;
+    text-align:center;
+  }
+
+  .matrix-badge{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:92px;
+    height:92px;
+    border-radius:50%;
+    background:var(--yellow);
+    border:2px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:'Lora',Georgia,serif;
+    font-size:17px;
+    font-weight:600;
+    line-height:1.15;
+    pointer-events:none;
+  }
+
+  /* ---------- Decision filter ---------- */
+  .filter{
+    border:1.5px solid #d4d7db;
+    border-radius:4px;
+    padding:14px 16px;
+    background:#fafafb;
+    margin-top:4px;
+  }
+  .filter-title{
+    font-weight:800;
+    font-size:13.5px;
+    text-transform:uppercase;
+    letter-spacing:.02em;
+    margin:0 0 10px;
+  }
+  .filter-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .check{
+    display:flex;
+    gap:9px;
+    align-items:flex-start;
+    font-size:13.5px;
+  }
+  .check input{
+    margin:2px 0 0;
+    width:16px;
+    height:16px;
+    accent-color:var(--yellow);
+    flex:none;
+  }
+  .filter-note{
+    margin:11px 0 0;
+    font-size:13px;
+    font-weight:600;
+  }
+  .filter-note em{font-style:normal;background:var(--yellow);padding:0 4px;}
+
+  .footer-bar{
+    background:var(--ink);
+    color:rgba(255,255,255,.75);
+    font-size:11.5px;
+    padding:9px 16px;
+    margin:24px -30px -30px;
+    text-align:center;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media screen and (max-width:1000px) and (min-width:721px){
+    .body-grid{grid-template-columns:1fr 1fr;}
+    .matrix{grid-column:1 / -1;order:3;}
+    .sheet{padding:22px 20px 26px;}
+    .footer-bar{margin:22px -20px -26px;}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media screen and (max-width:720px){
+    .header-text{padding:14px 16px;}
+    .header-text h1{font-size:15px;}
+    .header-text .subtitle{font-size:10px;}
+    .logo-block{padding:0 16px;}
+    .logo-block .sts{font-size:17px;}
+
+    .actionbar{
+      padding:10px 16px;
+      justify-content:center;
+      gap:10px;
+    }
+    .btn-pdf{padding:11px 20px;font-size:12px;order:1;}
+    .btn-ghost{padding:11px 18px;font-size:12px;order:2;}
+    .chrome-note{order:3;width:100%;text-align:center;font-size:10px;}
+
+    .howto{padding:0 16px;margin-top:16px;}
+    .howto-body{grid-template-columns:1fr;}
+    .step{border-right:0;border-bottom:1px solid #eceef0;padding:13px 15px;}
+    .step:last-child{border-bottom:0;}
+    .status{padding:0 16px;}
+
+    .modal-actions{flex-direction:column-reverse;}
+    .modal-actions button{width:100%;padding:12px 16px;font-size:12px;}
+
+    .sheet{padding:18px 16px 22px;}
+    .footer-bar{margin:20px -16px -22px;}
+
+    .banner span{font-size:13px;padding:6px 14px;text-align:center;}
+
+    /* Sentences: keep the wording, drop each blank onto its own line */
+    .sentence{
+      font-size:16px;
+      line-height:1.7;
+      text-align:left;
+      margin-bottom:22px;
+    }
+    .sentence .fill,
+    .sentence .fill.wide,
+    .sentence .fill.narrow{
+      display:block;
+      width:100%;
+      min-width:0;
+      font-size:16px;
+      min-height:2.1em;
+      padding:6px 4px 3px;
+      margin:4px 0 12px;
+    }
+
+    .body-grid{grid-template-columns:1fr;gap:16px;}
+
+    .line-field{
+      font-size:16px;
+      min-height:2.1em;
+      padding:6px 4px 3px;
+      margin-bottom:14px;
+    }
+
+    /* Matrix stays a 2x2. It is the illustration, so it must not become a list. */
+    .matrix{padding:2px;gap:8px;}
+    .quad{min-height:74px;padding:8px 6px;}
+    .quad h4{font-size:15px;line-height:1.15;}
+    .matrix-badge{width:62px;height:62px;font-size:12px;border-width:1.5px;}
+
+    .filter-grid{grid-template-columns:1fr;gap:12px;}
+    .check{font-size:14.5px;align-items:center;}
+    .check input{width:20px;height:20px;}
+  }
+
+  /* Very narrow phones */
+  @media screen and (max-width:360px){
+    .quad h4{font-size:13px;}
+    .matrix-badge{width:54px;height:54px;font-size:10.5px;}
+  }
+
+  /* ---------- Print ---------- */
+  @page{size:A4 landscape;margin:8mm;}
+
+  @media print{
+    body{background:#fff;}
+    .no-print{display:none !important;}
+    .sheet{
+      max-width:none;
+      margin:0;
+      padding:0;
+      box-shadow:none;
+      border-radius:0;
+    }
+    .banner span{font-size:12px;padding:5px 14px;}
+    .sentence{font-size:14px;line-height:2.3;margin-bottom:12px;}
+    .body-grid{gap:10px;margin-bottom:12px;}
+    .panel-head h2{font-size:13px;}
+    .panel-head h3{font-size:10.5px;}
+    .prompt{font-size:10.5px;margin-bottom:8px;}
+    .line-field{font-size:11.5px;margin-bottom:9px;min-height:1.5em;}
+    .quad{min-height:112px;padding:8px;}
+    .quad h4{font-size:16px;}
+    .matrix-badge{width:68px;height:68px;font-size:12.5px;}
+    .fill{font-size:13px;min-width:120px;}
+    .filter{padding:9px 11px;}
+    .filter-title{font-size:10.5px;}
+    .check{font-size:10.5px;}
+    .filter-note{font-size:10.5px;}
+    .footer-bar{margin:12px 0 0;font-size:9px;}
+    .fill:empty:before,
+    .line-field:empty:before{content:"";}
+    /* Printing from a phone must still produce the full landscape worksheet */
+    .body-grid{grid-template-columns:1fr 1.05fr 1fr;}
+    .sentence{text-align:center;}
+    .sentence .fill{display:inline-block;width:auto;margin:0;}
+    .filter-grid{grid-template-columns:repeat(4,1fr);}
+    .matrix-badge{position:absolute;}
+    .sheet{page-break-inside:avoid;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<div class="header no-print">
+  <div class="header-text">
+    <h1>Company Clarity Matrix</h1>
+    <p class="subtitle">Your North Star, your advantages, your values and your purpose on one page</p>
+  </div>
+  <div class="logo-block">
+    <div class="sts">STS</div>
+    <div class="tagline">SYSTEMISE<br>TO SCALE</div>
+  </div>
+</div>
+
+<div class="actionbar no-print">
+  <button class="btn-ghost" id="clearBtn" type="button">Clear</button>
+  <button class="btn-pdf" id="printBtn" type="button">
+    <span>&#11015; Download PDF</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="4" fill="#FF0000"></rect>
+      <text x="16" y="22" font-family="Arial" font-size="11" font-weight="900" fill="white" text-anchor="middle">PDF</text>
+    </svg>
+  </button>
+  <span class="chrome-note">For best results, use Chrome browser</span>
+</div>
+
+<div class="howto no-print">
+  <div class="howto-inner">
+    <div class="howto-head">How to use this worksheet</div>
+    <div class="howto-body">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>Fill it in</h3>
+          <p>Type straight onto the worksheet below. Every box grows as you write, so take the space you need.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Download it</h3>
+          <p>Click <strong>Download PDF</strong>. In the print window, choose <strong>Save as PDF</strong>, landscape, margins set to default.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Keep a copy</h3>
+          <p>Nothing is stored online. Save the PDF before you close the tab, then share it with your team.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="status no-print" id="status"></div>
+
+<div class="sheet" id="sheet">
+
+  <div class="banner"><span>North Star &middot; Our 3-Year Target</span></div>
+
+  <p class="sentence">
+    By <span class="fill narrow" contenteditable="true" data-key="ns-date" data-placeholder="date"></span>
+    we will serve <span class="fill narrow" contenteditable="true" data-key="ns-clients" data-placeholder="number"></span>
+    clients generating &pound;<span class="fill narrow" contenteditable="true" data-key="ns-revenue" data-placeholder="revenue"></span>
+    in revenue while maintaining <span class="fill narrow" contenteditable="true" data-key="ns-margin" data-placeholder="%"></span> profit margins.
+  </p>
+
+  <div class="body-grid">
+
+    <section class="panel usps">
+      <div class="panel-head">
+        <h2>Strategic USPs</h2>
+        <h3>Why You Win in the Market</h3>
+      </div>
+      <div class="panel-body">
+        <p class="prompt">What makes your business strategically different?</p>
+        <span class="line-field" contenteditable="true" data-key="usp-1" data-placeholder="1."></span>
+        <span class="line-field" contenteditable="true" data-key="usp-2" data-placeholder="2."></span>
+        <span class="line-field" contenteditable="true" data-key="usp-3" data-placeholder="3."></span>
+        <span class="line-field" contenteditable="true" data-key="usp-4" data-placeholder="4."></span>
+        <span class="line-field" contenteditable="true" data-key="usp-5" data-placeholder="5."></span>
+      </div>
+    </section>
+
+    <section class="matrix">
+      <div class="matrix-badge">Clarity<br>Matrix</div>
+
+      <div class="quad q1"><h4>Opportunity</h4></div>
+      <div class="quad q2"><h4>Culture</h4></div>
+      <div class="quad q3"><h4>Impact</h4></div>
+      <div class="quad q4"><h4>Meaning</h4></div>
+    </section>
+
+    <section class="panel values">
+      <div class="panel-head">
+        <h2>Core Values</h2>
+        <h3>How the Company Behaves</h3>
+      </div>
+      <div class="panel-body">
+        <p class="prompt">What standards guide behaviour inside your business?</p>
+        <span class="line-field" contenteditable="true" data-key="val-1" data-placeholder="1."></span>
+        <span class="line-field" contenteditable="true" data-key="val-2" data-placeholder="2."></span>
+        <span class="line-field" contenteditable="true" data-key="val-3" data-placeholder="3."></span>
+        <span class="line-field" contenteditable="true" data-key="val-4" data-placeholder="4."></span>
+        <span class="line-field" contenteditable="true" data-key="val-5" data-placeholder="5."></span>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="banner"><span>Company Purpose Statement</span></div>
+
+  <p class="sentence">
+    We help <span class="fill" contenteditable="true" data-key="pur-who" data-placeholder="who we serve"></span>
+    create / obtain <span class="fill" contenteditable="true" data-key="pur-what" data-placeholder="what they get"></span>
+    through <span class="fill wide" contenteditable="true" data-key="pur-how" data-placeholder="how we do it"></span>.
+  </p>
+
+  <div class="filter">
+    <p class="filter-title">Decision Filter &middot; Before finishing, ask yourself:</p>
+    <div class="filter-grid">
+      <label class="check"><input type="checkbox" data-key="chk-1"> Does this move us closer to our North Star?</label>
+      <label class="check"><input type="checkbox" data-key="chk-2"> Does it align with our Core Values?</label>
+      <label class="check"><input type="checkbox" data-key="chk-3"> Does it support our Purpose?</label>
+      <label class="check"><input type="checkbox" data-key="chk-4"> Does it strengthen our Strategic USPs?</label>
+    </div>
+    <p class="filter-note">If the answer is <em>no</em> to any, rethink the decision.</p>
+  </div>
+
+  <div class="footer-bar">Systemise to Scale &middot; The Self-Scaling System&trade; &middot; Company Clarity Matrix</div>
+
+</div>
+
+<div class="modal-backdrop no-print" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal">
+    <div class="modal-head">Clear worksheet</div>
+    <div class="modal-body">
+      <h2 id="modalTitle">Are you sure you want to clear your Clarity Matrix and start again?</h2>
+      <p>Everything you have typed will be deleted and you will be left with a blank worksheet. This cannot be undone.</p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" id="modalCancel" type="button">Cancel</button>
+      <button class="btn-danger" id="modalConfirm" type="button">Yes, clear everything</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY = 'sts-clarity-matrix-v1';
+  var statusEl = document.getElementById('status');
+  var fields = document.querySelectorAll('[data-key]');
+  var saveTimer = null;
+
+  function setStatus(msg){
+    statusEl.textContent = msg;
+    if (msg) {
+      clearTimeout(setStatus._t);
+      setStatus._t = setTimeout(function(){ statusEl.textContent = ''; }, 2500);
+    }
+  }
+
+  function collect(){
+    var data = {};
+    fields.forEach(function(el){
+      data[el.dataset.key] = (el.type === 'checkbox') ? el.checked : el.innerText.trim();
+    });
+    return data;
+  }
+
+  var warned = false;
+
+  // Quiet autosave. Holds answers if the tab is closed by accident.
+  // It is this browser on this device only, so it is never announced as "saved".
+  function save(){
+    try{
+      localStorage.setItem(KEY, JSON.stringify(collect()));
+    }catch(e){
+      if (!warned){
+        warned = true;
+        statusEl.textContent = 'This browser will not hold your answers. Download the PDF before you close the tab.';
+      }
+    }
+  }
+
+  function load(){
+    var raw;
+    try{ raw = localStorage.getItem(KEY); }catch(e){ return; }
+    if (!raw) return;
+    var data;
+    try{ data = JSON.parse(raw); }catch(e){ return; }
+    fields.forEach(function(el){
+      var v = data[el.dataset.key];
+      if (v === undefined || v === null) return;
+      if (el.type === 'checkbox'){ el.checked = !!v; }
+      else { el.innerText = v; }
+    });
+    setStatus('Your previous answers have been restored.');
+  }
+
+  // Paste as plain text so the layout cannot be broken by pasted formatting.
+  document.addEventListener('paste', function(e){
+    var el = e.target;
+    if (!el || !el.isContentEditable) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    text = text.replace(/\s+/g, ' ');
+    document.execCommand('insertText', false, text);
+  });
+
+  // Enter moves on rather than creating new lines inside a field.
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    var el = e.target;
+    if (!el || !el.isContentEditable) return;
+    e.preventDefault();
+    var list = Array.prototype.filter.call(fields, function(f){ return f.isContentEditable; });
+    var i = list.indexOf(el);
+    if (i > -1 && list[i + 1]) list[i + 1].focus();
+  });
+
+  fields.forEach(function(el){
+    var evt = (el.type === 'checkbox') ? 'change' : 'input';
+    el.addEventListener(evt, function(){
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(save, 600);
+    });
+  });
+
+  document.getElementById('printBtn').addEventListener('click', function(){
+    save();
+    window.print();
+  });
+
+  // In-page confirmation. Native confirm() is blocked inside some
+  // preview panes and embedded viewers, which makes Clear look broken.
+  var modal = document.getElementById('modal');
+  var clearBtn = document.getElementById('clearBtn');
+
+  function openModal(){
+    modal.hidden = false;
+    document.getElementById('modalCancel').focus();
+  }
+
+  function closeModal(){
+    modal.hidden = true;
+    clearBtn.focus();
+  }
+
+  clearBtn.addEventListener('click', openModal);
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function(e){
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  document.getElementById('modalConfirm').addEventListener('click', function(){
+    fields.forEach(function(el){
+      if (el.type === 'checkbox'){ el.checked = false; } else { el.innerText = ''; }
+    });
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    closeModal();
+    setStatus('Worksheet cleared.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('beforeunload', save);
+
+  load();
+})();
+</script>
+
+</body>
+</html>
